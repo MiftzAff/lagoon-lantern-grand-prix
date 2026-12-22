@@ -1,0 +1,48 @@
+/* Lagoon Lantern Grand Prix page shell: a sunset backdrop, the game
+   canvas centred and letterboxed, one line of controls beneath. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #f4a259 0%, rgba(244, 162, 89, 0) 55%),
+    linear-gradient(180deg, #2b2a4a 0%, #43355e 46%, #155e75 100%);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f6f1e7;
+}
+
+#stage {
+  width: min(1280px, 100vw);
+  padding: 14px 14px 8px;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  border: 3px solid rgba(255, 217, 138, 0.55);
+  box-shadow: 0 24px 70px rgba(5, 10, 24, 0.55);
+  background: #155e75;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* Screenshot scenes fill the frame edge to edge. */
+body.shot #stage { width: 1280px; padding: 0; }
+body.shot #game { border: 0; border-radius: 0; box-shadow: none; }
+body.shot #hint { display: none; }
+
+#hint {
+  margin: 10px 4px 4px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffe9bd;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
